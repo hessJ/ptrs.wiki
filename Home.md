@@ -1,7 +1,11 @@
-Welcome to the ptrs wiki!
+Welcome to the tutorial for ptrs!
 
-Tutorial:
-First, download ```ExampleWeightFile.txt``` from main page. 
+Simple example:
+
+1. Download ```ExampleWeightFile.txt``` from main page and ```ptrs.R``
+2. Navigate to directory where these downloads are saved
+3. Run the following R code
+
 
 ```
 # Load functions for ptrs 
