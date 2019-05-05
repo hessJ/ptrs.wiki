@@ -4,6 +4,9 @@ Tutorial:
 First, download ```ExampleWeightFile.txt``` from main page. 
 
 ```
+# Load functions for ptrs 
+source("ptrs.R")
+
 # Load the differential gene expression z-scores and p-values
 load_weights(file="ExampleWeightFile.txt", gene_col = "GeneSymbol", weight_col = "z.score", p_col = "P")
 
