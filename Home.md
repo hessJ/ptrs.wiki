@@ -3,7 +3,8 @@ Welcome to the ptrs wiki!
 Tutorial:
 First, download ```ExampleWeightFile.txt``` from main page. 
 
-```*** example *** #
+```
+*** example *** #
 load_weights(file="~/Google Drive/mac_storage/TWAS/bd_mega/freeze_qcBD_blood_meta_NoGeneFilter.txt", gene_col = "GeneSymbol", weight_col = "Log2FC", p_col = "P")
 head(munge_file)
 
