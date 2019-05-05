@@ -1,7 +1,7 @@
 Welcome to the ptrs wiki!
 
 Tutorial:
-(({# 
+```
 *** example *** #
 load_weights(file="~/Google Drive/mac_storage/TWAS/bd_mega/freeze_qcBD_blood_meta_NoGeneFilter.txt", gene_col = "GeneSymbol", weight_col = "Log2FC", p_col = "P")
 head(munge_file)
@@ -24,4 +24,4 @@ coefs = lapply(coefs, function(x) broom::tidy(x$coefficients))
 coefs = ldply(coefs)
 coefs = coefs[grepl("dx", coefs$.rownames), ]
 print(coefs)
-}))
+```
