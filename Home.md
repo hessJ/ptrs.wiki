@@ -1,6 +1,6 @@
-Welcome to the tutorial for ptrs!
+Welcome to the tutorial page for ptrs!
 
-Simple example:
+Follow these steps to generate run ptrs using toy data:
 
 1. Download ```ExampleWeightFile.txt``` from main page and ```ptrs.R```
 2. Navigate to directory where these downloads are saved
