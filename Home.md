@@ -4,7 +4,7 @@ Tutorial:
 First, download ```ExampleWeightFile.txt``` from main page. 
 
 ```
-load_weights(file="~/Google Drive/mac_storage/TWAS/bd_mega/freeze_qcBD_blood_meta_NoGeneFilter.txt", gene_col = "GeneSymbol", weight_col = "Log2FC", p_col = "P")
+load_weights(file="ExampleWeightFile.txt", gene_col = "GeneSymbol", weight_col = "z.score", p_col = "P")
 head(munge_file)
 
 datExpr = matrix(data = NA, nrow = nrow(munge_file), ncol = 100)
@@ -15,7 +15,7 @@ colnames(datExpr) = paste("subject.", 1:ncol(datExpr), sep="")
 
 score_df = ptrs(datExpr)
 
-plot(density(score_df$ptrs.0.1))
+plot(density(score_df$ptrs.0.5))
 
 dx = sample(c(0,1), replace=T, nrow(score_df))
 
@@ -25,4 +25,5 @@ coefs = lapply(coefs, function(x) broom::tidy(x$coefficients))
 coefs = ldply(coefs)
 coefs = coefs[grepl("dx", coefs$.rownames), ]
 print(coefs)
+
 ```
