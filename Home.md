@@ -8,7 +8,7 @@ Follow these steps to generate run ptrs using toy data:
 
 
 ```
-# Load functions for ptrs 
+# Load ptrs
 source("ptrs.R")
 
 # Load the differential gene expression z-scores and p-values
