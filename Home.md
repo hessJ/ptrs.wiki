@@ -3,8 +3,8 @@ Welcome to the tutorial page for ptrs!
 Follow these steps to generate run ptrs using toy data:
 
 1. Download ```ExampleWeightFile.txt``` from main page and ```ptrs.R```
-2. Navigate to directory where these downloads are saved
-3. Run the following R code
+2. Navigate to directory where these downloads were saved
+3. Run the following R code:
 
 
 ```
