@@ -22,4 +22,5 @@ coefs = summary(fit)
 coefs = lapply(coefs, function(x) broom::tidy(x$coefficients))
 coefs = ldply(coefs)
 coefs = coefs[grepl("dx", coefs$.rownames), ]
-print(coefs)}))
+print(coefs)
+}))
