@@ -4,21 +4,26 @@ Tutorial:
 First, download ```ExampleWeightFile.txt``` from main page. 
 
 ```
+# Load the differential gene expression z-scores and p-values
 load_weights(file="ExampleWeightFile.txt", gene_col = "GeneSymbol", weight_col = "z.score", p_col = "P")
-head(munge_file)
 
+# Create random expression values for 100 subjects
 datExpr = matrix(data = NA, nrow = nrow(munge_file), ncol = 100)
 datExpr = data.frame(datExpr)
 datExpr = data.frame(sapply(datExpr, function(x) rnorm(n = nrow(datExpr), mean = 0, sd=1)))
 rownames(datExpr) = sample(munge_file$gene_id)
 colnames(datExpr) = paste("subject.", 1:ncol(datExpr), sep="")
 
+# Compute PTRS using ExampleWeightFile.txt results
 score_df = ptrs(datExpr)
 
+# Plot score density
 plot(density(score_df$ptrs.0.5))
 
+# Create random binary phenotype (case = 1, control = 0)
 dx = sample(c(0,1), replace=T, nrow(score_df))
 
+# Test for difference in PTRS between cases and controls
 fit = lm(as.matrix(score_df) ~ dx)
 coefs = summary(fit)
 coefs = lapply(coefs, function(x) broom::tidy(x$coefficients))
