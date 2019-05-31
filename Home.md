@@ -12,7 +12,7 @@ Follow these steps to generate run ptrs using toy data:
 source("ptrs.R")
 
 # load weights
-load_weights(file="ExampleWeightFile.txt", gene_col = "GeneSymbol", weight_col = "z.score", p_col = "P")
+weights = load_weights(file="ExampleWeightFile.txt", gene_col = "GeneSymbol", weight_col = "z.score", p_col = "P")
 
 # create random gene expression values
 datExpr = matrix(data = NA, nrow = nrow(ptrs_weights), ncol = 100)
@@ -22,7 +22,7 @@ rownames(datExpr) = sample(ptrs_weights$gene_id)
 colnames(datExpr) = paste("subject.", 1:ncol(datExpr), sep="")
 
 # run ptrs on random data
-score_df = ptrs(datExpr)
+score_df = ptrs(dat = datExpr, weight_table = weights)
 
 # plot score density
 plot(density(score_df$ptrs.0.5))
